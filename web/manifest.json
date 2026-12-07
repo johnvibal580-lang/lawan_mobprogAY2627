@@ -1,11 +1,11 @@
 {
-    "name": "lawan_mobprog",
-    "short_name": "lawan_mobprog",
+    "name": "Lawan Social",
+    "short_name": "Lawan Social",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "A social media application.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

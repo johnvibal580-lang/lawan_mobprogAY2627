@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../constants.dart';
-import '../screens/newsfeed_screen.dart';
+import 'newsfeed_screen.dart';
+import 'notification_screen.dart';
 import '../widgets/custom_font.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -12,6 +14,27 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  static const List<_HomeTab> _tabs = [
+    _HomeTab(
+      title: 'Facebook',
+      label: 'Home',
+      icon: Icons.home,
+      page: NewsFeedScreen(),
+    ),
+    _HomeTab(
+      title: 'Notifications',
+      label: 'Notifications',
+      icon: Icons.notifications,
+      page: NotificationScreen(),
+    ),
+    _HomeTab(
+      title: 'Friends',
+      label: 'Friends',
+      icon: Icons.people,
+      page: _PlaceholderTab(title: 'Friends', icon: Icons.people),
+    ), 
+  ];
+
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
@@ -19,18 +42,18 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        shadowColor: FB_TEXT_COLOR_WHITE,
+        shadowColor: AppColors.border,
         elevation: 2,
         title: CustomFont(
-          text: 'facebook',
+          text: _tabs[_selectedIndex].title,
           fontSize: ScreenUtil().setSp(25),
-          color: FB_PRIMARY,
+          color: AppColors.primary,
           fontFamily: 'Klavika',
         ),
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsFeedScreen()],
+        children: _tabs.map((tab) => tab.page).toList(growable: false),
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
@@ -41,14 +64,15 @@ class _HomeScreenState extends State<HomeScreen> {
         showSelectedLabels: false, //selected item
         showUnselectedLabels: false, //unselected item
         onTap: _onTappedBar,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.notifications),
-            label: 'Notifications',
-          ),
-        ],
-        selectedItemColor: FB_PRIMARY,
+        items: _tabs
+            .map(
+              (tab) => BottomNavigationBarItem(
+                icon: Icon(tab.icon),
+                label: tab.label,
+              ),
+            )
+            .toList(growable: false),
+        selectedItemColor: AppColors.primary,
         currentIndex: _selectedIndex,
       ),
     );
@@ -59,5 +83,40 @@ class _HomeScreenState extends State<HomeScreen> {
       _selectedIndex = value;
     });
     _pageController.jumpToPage(value);
+  }
+}
+
+class _HomeTab {
+  const _HomeTab({
+    required this.title,
+    required this.label,
+    required this.icon,
+    required this.page,
+  });
+
+  final String title;
+  final String label;
+  final IconData icon;
+  final Widget page;
+}
+
+class _PlaceholderTab extends StatelessWidget {
+  const _PlaceholderTab({required this.title, required this.icon});
+
+  final String title;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: ScreenUtil().setSp(56), color: AppColors.primary),
+          SizedBox(height: ScreenUtil().setHeight(12)),
+          Text('$title screen coming soon'),
+        ],
+      ),
+    );
   }
 }

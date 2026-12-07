@@ -32,8 +32,8 @@ class NewsFeedCard extends StatelessWidget {
         errorBuilder: (context, error, stackTrace) => Container(
           width: diameter,
           height: diameter,
-          color: Colors.grey[300],
-          child: const Icon(Icons.person, color: Colors.white),
+          color: AppColors.placeholder,
+          child: const Icon(Icons.person, color: AppColors.surface),
         ),
       ),
     );
@@ -59,7 +59,7 @@ class NewsFeedCard extends StatelessWidget {
                     CustomFont(
                       text: userName,
                       fontSize: ScreenUtil().setSp(15),
-                      color: Colors.black,
+                      color: AppColors.text,
                       fontWeight: FontWeight.bold,
                     ),
                     Row(
@@ -69,12 +69,12 @@ class NewsFeedCard extends StatelessWidget {
                         CustomFont(
                           text: date,
                           fontSize: ScreenUtil().setSp(12),
-                          color: Colors.grey,
+                          color: AppColors.secondaryText,
                         ),
                         SizedBox(width: ScreenUtil().setWidth(3)),
                         Icon(
                           Icons.public,
-                          color: Colors.grey,
+                          color: AppColors.secondaryText,
                           size: ScreenUtil().setSp(15),
                         ),
                       ],
@@ -90,7 +90,7 @@ class NewsFeedCard extends StatelessWidget {
             CustomFont(
               text: postContent,
               fontSize: ScreenUtil().setSp(12),
-              color: Colors.black,
+              color: AppColors.text,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
             hasImage == true
@@ -98,12 +98,12 @@ class NewsFeedCard extends StatelessWidget {
                       ? Container(
                           width: double.infinity,
                           height: ScreenUtil().setHeight(200),
-                          color: Colors.grey[300],
+                          color: AppColors.placeholder,
                           child: const Center(
                             child: Icon(
                               Icons.image,
                               size: 48,
-                              color: Colors.grey,
+                              color: AppColors.secondaryText,
                             ),
                           ),
                         )
@@ -116,12 +116,12 @@ class NewsFeedCard extends StatelessWidget {
                               Container(
                                 width: double.infinity,
                                 height: ScreenUtil().setHeight(200),
-                                color: Colors.grey[300],
+                                color: AppColors.placeholder,
                                 child: const Center(
                                   child: Icon(
                                     Icons.broken_image,
                                     size: 48,
-                                    color: Colors.grey,
+                                    color: AppColors.secondaryText,
                                   ),
                                 ),
                               ),
@@ -133,34 +133,34 @@ class NewsFeedCard extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.thumb_up, color: FB_DARK_PRIMARY),
+                    const Icon(Icons.thumb_up, color: AppColors.accent),
                     SizedBox(width: ScreenUtil().setWidth(4)),
                     CustomFont(
                       text: numOfLikes.toString(),
                       fontSize: ScreenUtil().setSp(12),
-                      color: FB_DARK_PRIMARY,
+                      color: AppColors.accent,
                     ),
                   ],
                 ),
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.comment, color: FB_DARK_PRIMARY),
+                    const Icon(Icons.comment, color: AppColors.accent),
                     SizedBox(width: ScreenUtil().setWidth(4)),
                     CustomFont(
                       text: 'Comment',
                       fontSize: ScreenUtil().setSp(12),
-                      color: FB_DARK_PRIMARY,
+                      color: AppColors.accent,
                     ),
                   ],
                 ),
                 TextButton.icon(
                   onPressed: () {},
-                  icon: const Icon(Icons.redo, color: FB_DARK_PRIMARY),
+                  icon: const Icon(Icons.redo, color: AppColors.accent),
                   label: CustomFont(
                     text: 'Share',
                     fontSize: ScreenUtil().setSp(12),
-                    color: FB_DARK_PRIMARY,
+                    color: AppColors.accent,
                   ),
                 ),
               ],
@@ -175,7 +175,7 @@ class NewsFeedCard extends StatelessWidget {
                   height: ScreenUtil().setHeight(25),
                   width: ScreenUtil().setWidth(330),
                   decoration: BoxDecoration(
-                    color: Colors.grey[200],
+                    color: AppColors.subtleSurface,
                     borderRadius: BorderRadius.all(
                       Radius.circular(ScreenUtil().setSp(10)),
                     ),
@@ -183,7 +183,7 @@ class NewsFeedCard extends StatelessWidget {
                   child: CustomFont(
                     text: 'Write a comment...',
                     fontSize: ScreenUtil().setSp(11),
-                    color: Colors.grey,
+                    color: AppColors.secondaryText,
                   ),
                 ),
               ],
@@ -193,7 +193,7 @@ class NewsFeedCard extends StatelessWidget {
               text: 'View comments',
               fontSize: ScreenUtil().setSp(12),
               fontWeight: FontWeight.bold,
-              color: Colors.black,
+              color: AppColors.text,
             ),
           ],
         ),
