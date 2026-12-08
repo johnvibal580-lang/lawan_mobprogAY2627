@@ -19,3 +19,12 @@ When `hasImage` is true and an image URL is available, the card displays the ima
 Nagawa ko nang maayos ang posts at notifications gamit ang Flutter widgets. Inayos ko ang bawat post at notification upang maging organisado at madaling makita ng users. Naipatupad ko rin ang mga enhancements tulad ng dynamic AppBar title, dagdag na BottomNavigationBar items, bagong app name, at color palette.
 
 Ang naging challenges ko ay ang pag-aayos ng layout, paglalagay ng tamang impormasyon, at pag-aayos ng errors sa code. Nalutas ko ang mga ito sa pamamagitan ng pag-check at pag-test ng bawat bahagi ng application. Sa activity na ito, mas natuto akong gumamit ng Flutter widgets at gumawa ng mas maayos at user-friendly na application.
+
+
+## Lab Activity 3
+
+### Lab Activity 3A: Layout Widgets
+
+Isinama ko ang mga widgets sa ibang screen sa pamamagitan ng paggawa ng reusable components tulad ng CustomButton, PostCard, at CustomInfo. Ginamit ko ang mga ito sa Profile Screen upang maging mas maayos at consistent ang design ng application. Ang naging challenges ay ang pag-connect ng widgets, pag-aayos ng layout, at pagpapakita ng images. Nalutas ko ito sa pamamagitan ng pag-aayos ng code, paggamit ng tamang Flutter widgets, at paglalagay ng fallback kapag walang available na image. Sa ganitong paraan, naging mas organisado at madaling i-maintain ang application.
+
+

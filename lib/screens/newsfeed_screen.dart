@@ -9,31 +9,31 @@ class NewsFeedScreen extends StatelessWidget {
     return ListView(
       children: const [
         NewsFeedCard(
-          userName: 'JOE GOLDBERG',
-          postContent: 'LIKA NGA',
-          numOfLikes: 100,
+          userName: 'Lycute',
+          postContent: 'babae usto, istento ayaw... talaga talaga ka',
+          numOfLikes: 8000,
           avatarUrl:
-              'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=faces',
+              'assets/ly.jpg',
           date: 'October 11',
         ),
         NewsFeedCard(
           userName: 'CYRUS JOHN LAWAN',
-          postContent: 'Asset image from the local project.',
-          numOfLikes: 100,
+          postContent: 'otw kahit walang pupuntahan.',
+          numOfLikes: 6000,
           hasImage: true,
           avatarUrl: 'assets/kuyabeng.jpg',
-          imageUrl: 'assets/bg.jpg',
+          imageUrl: 'assets/kuyabeng1.jpg',
           date: 'December 8',
         ),
         NewsFeedCard(
-          userName: 'EVA ELFIE',
-          postContent: 'GANDA DIBA?',
-          numOfLikes: 200,
+          userName: 'Boss Atan',
+          postContent: 'isang kindat ka lang',
+          numOfLikes: 8000,
           hasImage: true,
           avatarUrl:
-              'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=faces',
+              'assets/atan.jpg',
           imageUrl:
-              'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&auto=format&fit=crop',
+              'assets/atan.jpg',
           date: 'December 2',
         ),
       ],

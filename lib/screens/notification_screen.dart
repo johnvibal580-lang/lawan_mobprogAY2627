@@ -15,7 +15,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
     _NotificationPost(
       name: 'PC3',
       post: 'Post',
-      description: 'Description',
+      description: 'tamang look away sa malapit',
       date: DateTime.now(),
       showImagePlaceholder: true,
       imageUrl: 'assets/pc3.jpg',
