@@ -1,17 +1,17 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CustomText extends StatelessWidget {
-  const CustomText(
-      {super.key,
-      required this.text,
-      required this.fontSize,
-      required this.color,
-      this.fontFamily = 'Frutiger',
-      this.fontWeight = FontWeight.normal,
-      this.textAlign = TextAlign.left,
-      this.letterSpacing = 0,
-      this.fontStyle = FontStyle.normal
-      });
+  const CustomText({
+    super.key,
+    required this.text,
+    required this.fontSize,
+    required this.color,
+    this.fontFamily = 'Frutiger',
+    this.fontWeight = FontWeight.normal,
+    this.textAlign = TextAlign.left,
+    this.letterSpacing = 0,
+    this.fontStyle = FontStyle.normal,
+  });
 
   final String text;
   final double fontSize, letterSpacing;
@@ -26,12 +26,13 @@ class CustomText extends StatelessWidget {
       text,
       textAlign: textAlign,
       style: TextStyle(
-          fontFamily: fontFamily,
-          fontSize: fontSize,
-          color: color,
-          fontWeight: fontWeight,
-          fontStyle: fontStyle,
-          letterSpacing: letterSpacing),
+        fontFamily: fontFamily,
+        fontSize: fontSize,
+        color: color,
+        fontWeight: fontWeight,
+        fontStyle: fontStyle,
+        letterSpacing: letterSpacing,
+      ),
     );
   }
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
@@ -13,6 +13,8 @@ class Notification extends StatelessWidget {
     required this.date,
     required this.showImagePlaceholder,
     required this.onDelete,
+    this.avatarUrl,
+    this.imageUrl,
   });
 
   final String name;
@@ -21,6 +23,66 @@ class Notification extends StatelessWidget {
   final DateTime date;
   final bool showImagePlaceholder;
   final VoidCallback onDelete;
+  final String? avatarUrl;
+  final String? imageUrl;
+
+  Widget _buildImage({required String source, required double height}) {
+    if (source.trim().isEmpty) {
+      return Container(
+        width: double.infinity,
+        height: height,
+        color: AppColors.placeholder,
+        child: const Center(
+          child: Icon(
+            Icons.image_outlined,
+            size: 48,
+            color: AppColors.secondaryText,
+          ),
+        ),
+      );
+    }
+
+    final isNetworkImage =
+        source.startsWith('http://') || source.startsWith('https://');
+    final fallback = Container(
+      width: double.infinity,
+      height: height,
+      color: AppColors.placeholder,
+      child: const Center(
+        child: Icon(
+          Icons.broken_image,
+          size: 48,
+          color: AppColors.secondaryText,
+        ),
+      ),
+    );
+
+    return SizedBox(
+      width: double.infinity,
+      height: height,
+      child: isNetworkImage
+          ? Image.network(
+              source,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => fallback,
+            )
+          : Image.asset(
+              source,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => fallback,
+            ),
+    );
+  }
+
+  Widget _buildAvatar() {
+    final source = avatarUrl?.trim() ?? '';
+    if (source.isEmpty) {
+      return Icon(Icons.person, size: ScreenUtil().setSp(42));
+    }
+    return ClipOval(
+      child: _buildImage(source: source, height: ScreenUtil().setSp(42)),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +98,11 @@ class Notification extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.person, size: ScreenUtil().setSp(42)),
+                SizedBox(
+                  width: ScreenUtil().setSp(42),
+                  height: ScreenUtil().setSp(42),
+                  child: _buildAvatar(),
+                ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
                   child: Column(
@@ -82,17 +148,9 @@ class Notification extends StatelessWidget {
               ),
             if (showImagePlaceholder) ...[
               SizedBox(height: ScreenUtil().setHeight(8)),
-              Container(
-                width: double.infinity,
+              _buildImage(
+                source: imageUrl?.trim() ?? '',
                 height: ScreenUtil().setHeight(150),
-                color: AppColors.placeholder,
-                child: const Center(
-                  child: Icon(
-                    Icons.image,
-                    size: 48,
-                    color: AppColors.secondaryText,
-                  ),
-                ),
               ),
             ],
           ],

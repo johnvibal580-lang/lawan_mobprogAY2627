@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../widgets/newsfeed_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
@@ -15,6 +15,15 @@ class NewsFeedScreen extends StatelessWidget {
           avatarUrl:
               'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=faces',
           date: 'October 11',
+        ),
+        NewsFeedCard(
+          userName: 'CYRUS JOHN LAWAN',
+          postContent: 'Asset image from the local project.',
+          numOfLikes: 100,
+          hasImage: true,
+          avatarUrl: 'assets/kuyabeng.jpg',
+          imageUrl: 'assets/bg.jpg',
+          date: 'December 8',
         ),
         NewsFeedCard(
           userName: 'EVA ELFIE',

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../widgets/notifications.dart' as notif;
@@ -13,18 +13,13 @@ class NotificationScreen extends StatefulWidget {
 class _NotificationScreenState extends State<NotificationScreen> {
   final List<_NotificationPost> _posts = [
     _NotificationPost(
-      name: 'Test',
+      name: 'PC3',
       post: 'Post',
       description: 'Description',
       date: DateTime.now(),
       showImagePlaceholder: true,
-    ),
-    _NotificationPost(
-      name: 'Alex',
-      post: 'A new post',
-      description: 'No image attached',
-      date: DateTime.now().subtract(const Duration(days: 1)),
-      showImagePlaceholder: false,
+      imageUrl: 'assets/pc3.jpg',
+      avatarUrl: 'assets/pc3.jpg',
     ),
   ];
 
@@ -41,6 +36,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
           description: post.description,
           date: DateTime.now(),
           showImagePlaceholder: post.showImagePlaceholder,
+          imageUrl: post.imageUrl,
+          avatarUrl: post.avatarUrl,
         ),
       );
     });
@@ -52,6 +49,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
     final postController = TextEditingController();
     final descriptionController = TextEditingController();
     var showImagePlaceholder = true;
+    var imageUrl = '';
+    var avatarUrl = '';
 
     try {
       return await showDialog<_PostDraft>(
@@ -87,6 +86,20 @@ class _NotificationScreenState extends State<NotificationScreen> {
                         labelText: 'Description',
                       ),
                     ),
+                    TextFormField(
+                      initialValue: '',
+                      decoration: const InputDecoration(
+                        labelText: 'Image URL or asset path (optional)',
+                      ),
+                      onChanged: (value) => imageUrl = value.trim(),
+                    ),
+                    TextFormField(
+                      initialValue: '',
+                      decoration: const InputDecoration(
+                        labelText: 'Avatar URL or asset path (optional)',
+                      ),
+                      onChanged: (value) => avatarUrl = value.trim(),
+                    ),
                     CheckboxListTile(
                       contentPadding: EdgeInsets.zero,
                       title: const Text('Show image placeholder'),
@@ -116,6 +129,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                       post: postController.text.trim(),
                       description: descriptionController.text.trim(),
                       showImagePlaceholder: showImagePlaceholder,
+                      imageUrl: imageUrl,
+                      avatarUrl: avatarUrl,
                     ),
                   );
                 },
@@ -167,6 +182,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 description: post.description,
                 date: post.date,
                 showImagePlaceholder: post.showImagePlaceholder,
+                imageUrl: post.imageUrl,
+                avatarUrl: post.avatarUrl,
                 onDelete: () => _removePost(index),
               );
             },
@@ -184,6 +201,8 @@ class _NotificationPost {
     required this.description,
     required this.date,
     required this.showImagePlaceholder,
+    this.imageUrl,
+    this.avatarUrl,
   });
 
   final String name;
@@ -191,6 +210,8 @@ class _NotificationPost {
   final String description;
   final DateTime date;
   final bool showImagePlaceholder;
+  final String? imageUrl;
+  final String? avatarUrl;
 }
 
 class _PostDraft {
@@ -199,10 +220,14 @@ class _PostDraft {
     required this.post,
     required this.description,
     required this.showImagePlaceholder,
+    this.imageUrl,
+    this.avatarUrl,
   });
 
   final String name;
   final String post;
   final String description;
   final bool showImagePlaceholder;
+  final String? imageUrl;
+  final String? avatarUrl;
 }

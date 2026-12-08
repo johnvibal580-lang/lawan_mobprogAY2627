@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_font.dart';
@@ -9,7 +9,7 @@ class NewsFeedCard extends StatelessWidget {
   final String date;
   final int numOfLikes;
   final bool hasImage;
-  final String avatarUrl;
+  final String? avatarUrl;
   final String? imageUrl;
   const NewsFeedCard({
     super.key,
@@ -17,25 +17,100 @@ class NewsFeedCard extends StatelessWidget {
     required this.postContent,
     this.numOfLikes = 0,
     this.hasImage = false,
-    required this.avatarUrl,
+    this.avatarUrl,
     this.imageUrl,
     required this.date,
   });
 
   Widget _buildAvatar(double diameter) {
-    return ClipOval(
-      child: Image.network(
-        avatarUrl,
+    final source = avatarUrl?.trim() ?? '';
+    if (source.isEmpty) {
+      return Container(
         width: diameter,
         height: diameter,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) => Container(
-          width: diameter,
-          height: diameter,
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
           color: AppColors.placeholder,
-          child: const Icon(Icons.person, color: AppColors.surface),
+        ),
+        child: const Icon(Icons.person, color: AppColors.secondaryText),
+      );
+    }
+
+    final isNetworkImage =
+        source.startsWith('http://') || source.startsWith('https://');
+    final image = isNetworkImage
+        ? Image.network(
+            source,
+            width: diameter,
+            height: diameter,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) => Container(
+              width: diameter,
+              height: diameter,
+              color: AppColors.placeholder,
+              child: const Icon(Icons.person, color: AppColors.secondaryText),
+            ),
+          )
+        : Image.asset(
+            source,
+            width: diameter,
+            height: diameter,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) => Container(
+              width: diameter,
+              height: diameter,
+              color: AppColors.placeholder,
+              child: const Icon(Icons.person, color: AppColors.secondaryText),
+            ),
+          );
+
+    return ClipOval(child: image);
+  }
+
+  Widget _buildPostImage() {
+    final source = imageUrl?.trim() ?? '';
+    if (!hasImage) return SizedBox(height: ScreenUtil().setHeight(1));
+
+    if (source.isEmpty) {
+      return Container(
+        width: double.infinity,
+        height: ScreenUtil().setHeight(200),
+        color: AppColors.placeholder,
+        child: const Center(
+          child: Icon(Icons.image, size: 48, color: AppColors.secondaryText),
+        ),
+      );
+    }
+
+    final isNetworkImage =
+        source.startsWith('http://') || source.startsWith('https://');
+    final fallback = Container(
+      width: double.infinity,
+      height: ScreenUtil().setHeight(200),
+      color: AppColors.placeholder,
+      child: const Center(
+        child: Icon(
+          Icons.broken_image,
+          size: 48,
+          color: AppColors.secondaryText,
         ),
       ),
+    );
+
+    return SizedBox(
+      width: double.infinity,
+      height: ScreenUtil().setHeight(200),
+      child: isNetworkImage
+          ? Image.network(
+              source,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => fallback,
+            )
+          : Image.asset(
+              source,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => fallback,
+            ),
     );
   }
 
@@ -93,40 +168,7 @@ class NewsFeedCard extends StatelessWidget {
               color: AppColors.text,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            hasImage == true
-                ? imageUrl == null
-                      ? Container(
-                          width: double.infinity,
-                          height: ScreenUtil().setHeight(200),
-                          color: AppColors.placeholder,
-                          child: const Center(
-                            child: Icon(
-                              Icons.image,
-                              size: 48,
-                              color: AppColors.secondaryText,
-                            ),
-                          ),
-                        )
-                      : Image.network(
-                          imageUrl!,
-                          width: double.infinity,
-                          height: ScreenUtil().setHeight(200),
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
-                              Container(
-                                width: double.infinity,
-                                height: ScreenUtil().setHeight(200),
-                                color: AppColors.placeholder,
-                                child: const Center(
-                                  child: Icon(
-                                    Icons.broken_image,
-                                    size: 48,
-                                    color: AppColors.secondaryText,
-                                  ),
-                                ),
-                              ),
-                        )
-                : SizedBox(height: ScreenUtil().setHeight(1)),
+            _buildPostImage(),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [

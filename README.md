@@ -16,6 +16,6 @@ When `hasImage` is true and an image URL is available, the card displays the ima
 
 ### Lab Activity 2A: List Widgets
 
-Nagawa ko nang maayos ang 10 posts at 20 notifications gamit ang Flutter widgets. Inayos ko ang bawat post at notification upang maging organisado at madaling makita ng users. Naipatupad ko rin ang mga enhancements tulad ng dynamic AppBar title, dagdag na BottomNavigationBar items, bagong app name, at color palette.
+Nagawa ko nang maayos ang posts at notifications gamit ang Flutter widgets. Inayos ko ang bawat post at notification upang maging organisado at madaling makita ng users. Naipatupad ko rin ang mga enhancements tulad ng dynamic AppBar title, dagdag na BottomNavigationBar items, bagong app name, at color palette.
 
 Ang naging challenges ko ay ang pag-aayos ng layout, paglalagay ng tamang impormasyon, at pag-aayos ng errors sa code. Nalutas ko ang mga ito sa pamamagitan ng pag-check at pag-test ng bawat bahagi ng application. Sa activity na ito, mas natuto akong gumamit ng Flutter widgets at gumawa ng mas maayos at user-friendly na application.

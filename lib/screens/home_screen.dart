@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 import '../widgets/custom_font.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -28,11 +29,11 @@ class _HomeScreenState extends State<HomeScreen> {
       page: NotificationScreen(),
     ),
     _HomeTab(
-      title: 'Friends',
-      label: 'Friends',
-      icon: Icons.people,
-      page: _PlaceholderTab(title: 'Friends', icon: Icons.people),
-    ), 
+      title: 'Cyrus John Lawan',
+      label: 'Cyrus John Lawan',
+      icon: Icons.person,
+      page: ProfileScreen(),
+    ),
   ];
 
   int _selectedIndex = 0;
@@ -98,25 +99,4 @@ class _HomeTab {
   final String label;
   final IconData icon;
   final Widget page;
-}
-
-class _PlaceholderTab extends StatelessWidget {
-  const _PlaceholderTab({required this.title, required this.icon});
-
-  final String title;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: ScreenUtil().setSp(56), color: AppColors.primary),
-          SizedBox(height: ScreenUtil().setHeight(12)),
-          Text('$title screen coming soon'),
-        ],
-      ),
-    );
-  }
 }
